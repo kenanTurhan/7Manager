@@ -88,12 +88,19 @@ def rejoindreClub(claims, codeInvitation):
         raise HTTPException(status_code=400, detail=e.message)
     return("Vous avez bien rejoint l'équipe")
 
-def infoEquipe(idEquipe):
+def infoEquipe(idEquipe, claims):
+    userId = claims["sub"]
     try:
+        # Seuls les membres du club peuvent voir ses infos
+        membre = supabase.table("appartenirEquipe").select("id").eq("idClub", idEquipe).eq("idJoueur", userId).execute()
+        if not membre.data:
+            raise HTTPException(status_code=403, detail="Vous n'appartenez pas à ce club")
+
         query = supabase.table("club").select("nom", "description", "couleur1", "couleur2", "urlImage", "codePostal", "division").eq("id", idEquipe).execute()
-    except:
+    except APIError:
+        # Ex : idEquipe n'est pas un uuid valide
         raise HTTPException(status_code=404, detail="Equipe introuvable")
- 
+
     return query
 
 def mesEquipes(claims):

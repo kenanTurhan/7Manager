@@ -28,7 +28,7 @@ def rejoindreEquipe(code:modeles.rejoindre, claims=Depends(utilisateur_courant))
 
 @router.get("/infoEquipe")
 def getEquipe(idEquipe: str, claims=Depends(utilisateur_courant)):
-    return service.infoEquipe(idEquipe)
+    return service.infoEquipe(idEquipe, claims)
 
 
 # Liste de mes équipes
