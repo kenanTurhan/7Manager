@@ -99,7 +99,7 @@ def infoEquipe(idEquipe):
 def mesEquipes(claims):
     userId = claims["sub"]
     try:
-        query = supabase.table("appartenirEquipe").select("idClub").eq("idJoueur", userId).execute()
+        query = supabase.table("appartenirEquipe").select("idClub", "estAdmin", "estCapitaine").eq("idJoueur", userId).execute()
         return query
     except:
         raise HTTPException(status_code=404, detail="Vous devez vous connecter")
