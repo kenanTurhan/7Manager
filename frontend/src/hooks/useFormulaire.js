@@ -9,5 +9,10 @@ export function useFormulaire(valeursInitiales) {
     setValeurs((precedentes) => ({ ...precedentes, [name]: value }))
   }
 
-  return { valeurs, modifierChamp }
+  // Remet tous les champs à leur valeur de départ (ex : après une soumission réussie).
+  function reinitialiser() {
+    setValeurs(valeursInitiales)
+  }
+
+  return { valeurs, modifierChamp, reinitialiser }
 }
