@@ -26,3 +26,4 @@ def modifierMatch(idMatch:str, match: modeles.preMatch, claim=Depends(utilisateu
 @router.patch("/faitDeJeu")
 def faitDeJeu(matchId: str, faitDeJeu :  modeles.faitDeJeu, claim = Depends(utilisateur_courant)):
     return service.faitDeJeu(matchId, faitDeJeu.autheurEquipe, faitDeJeu.buteurJoueur, faitDeJeu.passeurJoueur, faitDeJeu.minute, claim)
+

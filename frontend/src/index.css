@@ -1,0 +1,189 @@
+:root {
+  --texte: #4b5563;
+  --texte-titre: #111827;
+  --fond: #f3f4f6;
+  --fond-carte: #fff;
+  --bordure: #d1d5db;
+  --accent: #15803d;
+  --accent-survol: #166534;
+  --erreur: #b91c1c;
+  --erreur-fond: #fef2f2;
+  --succes: #15803d;
+  --succes-fond: #f0fdf4;
+  --rayon: 8px;
+
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --texte: #9ca3af;
+    --texte-titre: #f3f4f6;
+    --fond: #111318;
+    --fond-carte: #1b1e25;
+    --bordure: #374151;
+    --accent: #22c55e;
+    --accent-survol: #16a34a;
+    --erreur: #f87171;
+    --erreur-fond: #2a1416;
+    --succes: #4ade80;
+    --succes-fond: #12261a;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+}
+
+h1 {
+  margin: 0 0 24px;
+  color: var(--texte-titre);
+  font-size: 1.75rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Pages d'authentification */
+
+.page-auth {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 16px;
+}
+
+.carte-auth {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.carte-auth__pied {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+/* Formulaires */
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formulaire__ligne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.champ label {
+  color: var(--texte-titre);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.champ input {
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texte-titre);
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.champ input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Boutons */
+
+.bouton {
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+.bouton:hover:not(:disabled) {
+  background: var(--accent-survol);
+}
+
+.bouton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bouton--secondaire {
+  color: var(--texte-titre);
+  background: transparent;
+  border: 1px solid var(--bordure);
+}
+
+.bouton--secondaire:hover:not(:disabled) {
+  background: var(--bordure);
+}
+
+/* Alertes */
+
+.alerte {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: var(--rayon);
+}
+
+.formulaire .alerte {
+  margin: 0;
+}
+
+.alerte--erreur {
+  color: var(--erreur);
+  background: var(--erreur-fond);
+}
+
+.alerte--succes {
+  color: var(--succes);
+  background: var(--succes-fond);
+}
+
+/* Accueil */
+
+.page-accueil {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+.page-accueil h1 {
+  margin: 0;
+}
