@@ -34,12 +34,29 @@ def ajouterJoueurClubCreation(claims, idClub):
         except APIError as e:
             raise HTTPException(status_code=400, detail=e.message)
 
-def listeJoueurEquipe(idEquipe):
+def listeJoueurEquipe(idEquipe, claims):
+    userId = claims["sub"]
     try:
-        reponse = (supabase.table("appartenirEquipe").select("idJoueur").eq("idClub", idEquipe).execute())
+        # Seuls les membres du club peuvent voir la liste des joueurs
+        membre = supabase.table("appartenirEquipe").select("id").eq("idClub", idEquipe).eq("idJoueur", userId).execute()
+        if not membre.data:
+            raise HTTPException(status_code=403, detail="Vous n'appartenez pas à ce club")
+
+        # utilisateur(...) et poste(...) : Supabase suit les clés étrangères pour renvoyer le nom au lieu de l'uuid
+        reponse = (
+            supabase.table("appartenirEquipe")
+            .select("idJoueur", "estAdmin", "estCapitaine", "utilisateur(nom, prenom, poste(poste))")
+            .eq("idClub", idEquipe)
+            .execute()
+        )
         return reponse
     except APIError as e:
         raise HTTPException(status_code=400, detail=e.message)
+
+def listeClubs():
+    # Liste légère (id + nom) pour choisir un adversaire dans un menu déroulant
+    reponse = supabase.table("club").select("id", "nom").order("nom").execute()
+    return reponse.data
 
 def inviterEquipe(claims, idEquipe):
     idJoueur = claims.get("sub")
@@ -96,7 +113,7 @@ def infoEquipe(idEquipe, claims):
         if not membre.data:
             raise HTTPException(status_code=403, detail="Vous n'appartenez pas à ce club")
 
-        query = supabase.table("club").select("nom", "description", "couleur1", "couleur2", "urlImage", "codePostal", "division").eq("id", idEquipe).execute()
+        query = supabase.table("club").select("nom", "description", "couleur1", "couleur2", "urlImage", "codePostal", "division(id, nom)").eq("id", idEquipe).execute()
     except APIError:
         # Ex : idEquipe n'est pas un uuid valide
         raise HTTPException(status_code=404, detail="Equipe introuvable")

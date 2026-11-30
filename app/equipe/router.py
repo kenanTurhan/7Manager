@@ -16,7 +16,12 @@ def creer_equipe(equipe: modeles.creerEquipe, claims=Depends(utilisateur_courant
 
 @router.get("/membre")
 def getMembre(idEquipe: str, claims=Depends(utilisateur_courant)):
-    return service.listeJoueurEquipe(idEquipe)
+    return service.listeJoueurEquipe(idEquipe, claims)
+
+# Tous les clubs (id + nom), pour choisir l'adversaire d'un match
+@router.get("/clubs")
+def listeClubs(claims=Depends(utilisateur_courant)):
+    return service.listeClubs()
 
 @router.post("/creerCodeInvitation")
 def creerCodeInvitation(equipe: modeles.inviterEquipe, claims=Depends(utilisateur_courant)):
