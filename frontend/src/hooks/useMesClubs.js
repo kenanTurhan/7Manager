@@ -47,6 +47,12 @@ export function useMesClubs() {
     recharger()
   }
 
+  async function creer(nouveauClub) {
+    await clubService.creerClub(accessToken, nouveauClub)
+    // Le back ne renvoie pas l'id du club créé : on recharge la liste.
+    recharger()
+  }
+
   async function quitter(idClub) {
     await clubService.quitterClub(accessToken, idClub)
     // Ici pas besoin de recharger : on sait exactement quoi retirer de la liste.
@@ -57,5 +63,5 @@ export function useMesClubs() {
     return clubService.genererCodeInvitation(accessToken, idClub)
   }
 
-  return { clubs, chargement, erreur, recharger, rejoindre, quitter, genererInvitation }
+  return { clubs, chargement, erreur, recharger, rejoindre, creer, quitter, genererInvitation }
 }
