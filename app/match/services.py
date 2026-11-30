@@ -8,6 +8,8 @@ from datetime import datetime
 
 
 def creerMatch(recevant, visiteur, date, heure, division, stade, claim):
+    if recevant == visiteur:
+        raise HTTPException(status_code=400, detail="Un club ne peut pas jouer contre lui-même")
     #recuperer userId
     userId = claim["sub"]
     #vérifier role admin appli
@@ -32,6 +34,8 @@ def matchParJour(date):
     return match.data
 
 def modifierMatch(idMatch, recevant, visiteur, date, heure, division, stade, claim):
+    if recevant == visiteur:
+        raise HTTPException(status_code=400, detail="Un club ne peut pas jouer contre lui-même")
     #recuperer userId
     userId = claim["sub"]
     #vérifier role admin appli
@@ -40,7 +44,7 @@ def modifierMatch(idMatch, recevant, visiteur, date, heure, division, stade, cla
         raise HTTPException(status_code=403, detail="Vous devez être administrateur de l'application pour modifier un match")
 
     #vérifie l'existance du match
-    match = supabase.table("match").select(id).eq("id", id).execute()
+    match = supabase.table("match").select("id").eq("id", idMatch).execute()
     if not match.data:
         raise HTTPException(status_code=404, detail="Le match à modifier n'éxiste pas")
 
@@ -82,6 +86,6 @@ def faitDeJeu(matchId, equipeId, buteurId, passeurId, minute, claim):
     supabase.table("match").update({champ: scoreActuel + 1}).eq("id", matchId).execute()
 
     #ajouter l'action dans la table tempsFort
-    supabase.table("tempsFort").insert({"matchId": matchId, "buteur": buteurId, "passeur": passeurId, "minute": minute }).execute()
+    supabase.table("tempsFort").insert({"matchId": matchId, "equipe": equipeId, "buteur": buteurId, "passeur": passeurId, "minute": minute }).execute()
 
     return("Le but à bien été enregistré")
