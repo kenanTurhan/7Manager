@@ -18,6 +18,17 @@ export function AuthProvider({ children }) {
     setSession(null)
   }, [])
 
+  // Après une modification du profil : on met à jour l'utilisateur gardé en session,
+  // sinon le "Bonjour <prénom>" de l'accueil afficherait l'ancien prénom jusqu'à la reconnexion.
+  const mettreAJourUtilisateur = useCallback((changements) => {
+    setSession((precedente) => {
+      if (!precedente) return precedente
+      const nouvelle = { ...precedente, utilisateur: { ...precedente.utilisateur, ...changements } }
+      enregistrerSession(nouvelle)
+      return nouvelle
+    })
+  }, [])
+
   // Le back n'a pas de route de rafraîchissement : à l'expiration du token, on déconnecte.
   useEffect(() => {
     if (!session) return
@@ -32,8 +43,9 @@ export function AuthProvider({ children }) {
       estConnecte: session !== null,
       seConnecter,
       seDeconnecter,
+      mettreAJourUtilisateur,
     }),
-    [session, seConnecter, seDeconnecter],
+    [session, seConnecter, seDeconnecter, mettreAJourUtilisateur],
   )
 
   return <AuthContext value={valeur}>{children}</AuthContext>
