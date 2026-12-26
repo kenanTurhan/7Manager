@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: .
+    env_file: .env          # SUPABASE_URL, SUPABASE_KEY, SUPABASE_SECRET
+    restart: unless-stopped
+    expose:
+      - "8000"              # visible uniquement par les autres conteneurs
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    restart: unless-stopped
+    ports:
+      - "80:80"             # seul port ouvert vers l'extérieur
+    depends_on:
+      - backend
