@@ -7,6 +7,7 @@ import { modifierProfil, recupererProfil } from '../services/profilService'
 import { Alerte } from '../components/Alerte'
 import { BoutonSoumission } from '../components/BoutonSoumission'
 import { ChampFormulaire } from '../components/ChampFormulaire'
+import { ChampPoste } from '../components/ChampPoste'
 import { ROUTES } from '../constants/routes'
 
 // Page "Mon profil" : http://localhost:5173/profil
@@ -57,18 +58,19 @@ function FormulaireProfil({ profil }) {
     dateNaissance: profil.dateNaissance ?? '',
     tailleCm: profil.tailleCm != null ? String(profil.tailleCm) : '',
     poidsKg: profil.poidsKg != null ? String(profil.poidsKg) : '',
+    postePrefere: profil.postePrefere ?? '',
   })
 
   const { soumettre, enCours, erreur } = useSoumission(async () => {
     setSucces(false)
-    // Le poste n'est pas modifiable ici (pas de route pour lister les postes) : on renvoie l'actuel.
-    await modifierProfil(accessToken, { ...valeurs, postePrefere: profil.postePrefere })
+    await modifierProfil(accessToken, valeurs)
     mettreAJourUtilisateur({
       prenom: valeurs.prenom,
       nom: valeurs.nom,
       dateNaissance: valeurs.dateNaissance,
       tailleCm: Number(valeurs.tailleCm),
       poidsKg: Number(valeurs.poidsKg),
+      postePrefere: valeurs.postePrefere,
     })
     setSucces(true)
   })
@@ -112,6 +114,8 @@ function FormulaireProfil({ profil }) {
             required
           />
         </div>
+
+        <ChampPoste name="postePrefere" value={valeurs.postePrefere} onChange={modifierChamp} required />
 
         <Alerte>{erreur}</Alerte>
         {succes && <Alerte type="succes">Profil mis à jour.</Alerte>}

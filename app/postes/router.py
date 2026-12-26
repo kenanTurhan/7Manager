@@ -7,6 +7,11 @@ from app.core.database import supabase, get_supabase
 
 router = APIRouter(prefix= "/postes", tags=["postes"])
 
+# Publique : la page d'inscription en a besoin alors que l'utilisateur n'a pas encore de compte
+@router.get("")
+def liste_postes():
+    return service.listePostes()
+
 @router.get("/hello")
 def helloWord():
     return "helloWord"

@@ -6,6 +6,7 @@ import { Alerte } from '../components/Alerte'
 import { BoutonSoumission } from '../components/BoutonSoumission'
 import { CarteAuth } from '../components/CarteAuth'
 import { ChampFormulaire } from '../components/ChampFormulaire'
+import { ChampPoste } from '../components/ChampPoste'
 import { ROUTES } from '../constants/routes'
 
 const NOUVEL_UTILISATEUR_VIDE = {
@@ -87,13 +88,7 @@ export function InscriptionPage() {
           onChange={modifierChamp}
           required
         />
-        <ChampFormulaire
-          label="Poste préféré"
-          name="postePrefere"
-          value={valeurs.postePrefere}
-          onChange={modifierChamp}
-          required
-        />
+        <ChampPoste name="postePrefere" value={valeurs.postePrefere} onChange={modifierChamp} required />
 
         <div className="formulaire__ligne">
           <ChampFormulaire

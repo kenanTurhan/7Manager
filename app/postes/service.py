@@ -21,3 +21,6 @@ def func_actualiser_poste(poste:str, nouveauPoste:str):
     except Exception as e:
         return {"error": str(e)}
         
+def listePostes():
+    # Pour les menus déroulants : on renvoie l'uuid (stocké dans utilisateur.poste_prefere) et le nom affiché
+    return supabase.table("poste").select("uuid, poste").order("poste").execute().data
