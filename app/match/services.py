@@ -151,7 +151,7 @@ def cloturerMatch(idMatch, resultat):
     supabase.table("tempsFort").delete().eq("matchId", idMatch).execute()
     if resultat.buts:
         supabase.table("tempsFort").insert([
-            {"matchId": idMatch, "equipe": b.equipe, "buteur": b.buteur, "passeur": b.passeur, "minute": b.minute}
+            {"matchId": idMatch, "buteur": b.buteur, "passeur": b.passeur, "minute": b.minute}
             for b in resultat.buts
         ]).execute()
     supabase.table("match").update({
