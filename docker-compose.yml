@@ -13,6 +13,6 @@ services:
         VITE_API_URL: /api
     restart: unless-stopped
     ports:
-      - "80:80"             # seul port ouvert vers l'extérieur
+      - "8080:80"             # seul port ouvert vers l'extérieur
     depends_on:
       - backend
