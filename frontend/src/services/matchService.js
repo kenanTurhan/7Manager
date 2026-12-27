@@ -87,6 +87,12 @@ export async function recupererProchainsMatchs(token, idClub) {
   return matchs.map(versMatch)
 }
 
+// Les matchs terminés d'un club, du plus récent au plus ancien.
+export async function recupererHistorique(token, idClub) {
+  const matchs = await requeteApi(`/match/historique?${new URLSearchParams({ clubId: idClub })}`, { token })
+  return matchs.map(versMatch)
+}
+
 export async function recupererMatch(token, idMatch) {
   const match = await requeteApi(`/match/detail?${new URLSearchParams({ idMatch })}`, { token })
   return {

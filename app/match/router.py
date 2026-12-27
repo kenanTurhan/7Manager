@@ -42,6 +42,9 @@ def modifierMatch(idMatch:str, match: modeles.preMatch, claim=Depends(utilisateu
 def faitDeJeu(matchId: str, faitDeJeu :  modeles.faitDeJeu, claim = Depends(utilisateur_courant)):
     return service.faitDeJeu(matchId, faitDeJeu.autheurEquipe, faitDeJeu.buteurJoueur, faitDeJeu.passeurJoueur, faitDeJeu.minute, claim)
 
+@router.get("/historique")
+def historique (clubId: str):
+    return service.historique(clubId)
 
 
 # --- Administration de l'application (admin_application vérifie le rôle) ---
@@ -69,3 +72,4 @@ def creerDivision(division: modeles.division, claim=Depends(admin_application)):
 @router.delete("/divisions")
 def supprimerDivision(idDivision: str, claim=Depends(admin_application)):
     return service.supprimerDivision(idDivision)
+

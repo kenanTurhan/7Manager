@@ -9,7 +9,7 @@ import { GestionClub } from '../components/GestionClub'
 import { IconeAmis } from '../components/Icones'
 import { ListeProchainsMatchs } from '../components/ListeProchainsMatchs'
 import { VoletJoueurs } from '../components/VoletJoueurs'
-import { ROUTES } from '../constants/routes'
+import { ROUTES, cheminHistorique } from '../constants/routes'
 
 // Page de détail d'un club : http://localhost:5173/<uuid du club>
 export function ClubPage() {
@@ -64,7 +64,12 @@ export function ClubPage() {
           <EnteteClub club={club} monRole={monRole} />
 
           <section className="pile">
-            <h2>Prochains matchs</h2>
+            <div className="section-entete">
+              <h2>Prochains matchs</h2>
+              <Link to={cheminHistorique(idClub)} className="bouton bouton--secondaire bouton--petit">
+                Historique des matchs
+              </Link>
+            </div>
             <ListeProchainsMatchs
               matchs={prochainsMatchs.matchs}
               chargement={prochainsMatchs.chargement}

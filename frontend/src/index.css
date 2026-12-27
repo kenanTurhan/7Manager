@@ -1139,3 +1139,51 @@ h2 {
   gap: 8px;
   padding-left: 52px;
 }
+
+/* Titre de section avec une action à droite (ex : "Prochains matchs" + bouton Historique) */
+
+.section-entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Historique des matchs */
+
+.carte-match__annee {
+  font-size: 0.75rem;
+}
+
+.carte-match__score {
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--texte-titre);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.resultat {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.resultat--victoire {
+  background: #2e9e5b;
+}
+
+.resultat--nul {
+  background: #8a8f98;
+}
+
+.resultat--defaite {
+  background: #d14343;
+}

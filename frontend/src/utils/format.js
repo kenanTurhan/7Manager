@@ -27,6 +27,11 @@ export function dateLongue(dateIso) {
   })
 }
 
+// "2026-11-29" → "2026"
+export function annee(dateIso) {
+  return dateIso.slice(0, 4)
+}
+
 // "15:00:00.000" → "15:00"
 export function heureCourte(heure) {
   return heure ? heure.slice(0, 5) : ''

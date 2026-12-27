@@ -4,6 +4,7 @@ import { RouteProtegee } from './components/RouteProtegee'
 import { RouteVisiteur } from './components/RouteVisiteur'
 import { AdminPage } from './pages/AdminPage'
 import { ClubPage } from './pages/ClubPage'
+import { HistoriquePage } from './pages/HistoriquePage'
 import { ConnexionPage } from './pages/ConnexionPage'
 import { InscriptionPage } from './pages/InscriptionPage'
 import { MatchPage } from './pages/MatchPage'
@@ -27,6 +28,8 @@ export function App() {
         <Route path={ROUTES.CLUB} element={<ClubPage />} />
         {/* 2 segments (/match/...) : ne peut pas être confondu avec /:idClub qui n'en a qu'un. */}
         <Route path={ROUTES.MATCH} element={<MatchPage />} />
+        {/* /<uuid>/historique : "match" est un segment fixe, donc /match/... reste prioritaire sur cette route. */}
+        <Route path={ROUTES.HISTORIQUE} element={<HistoriquePage />} />
 
         {/* Route imbriquée : il faut être connecté (RouteProtegee) ET admin (RouteAdmin). */}
         <Route element={<RouteAdmin />}>

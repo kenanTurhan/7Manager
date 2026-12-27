@@ -263,3 +263,23 @@ def faitDeJeu(matchId, equipeId, buteurId, passeurId, minute, claim):
     supabase.table("tempsFort").insert({"matchId": matchId, "equipe": equipeId, "buteur": buteurId, "passeur": passeurId, "minute": minute }).execute()
 
     return("Le but à bien été enregistré")
+
+def historique(clubId):
+    # Avant le .or_() : un id qui n'est pas un uuid ne doit pas finir dans le filtre
+    verifierUuid(clubId, "Club introuvable")
+    matchs = (
+        supabase.table("match")
+        # CHAMPS_MATCH : même forme que prochainsMatchs (score, fini, division) pour réutiliser le front
+        .select(CHAMPS_MATCH)
+        .or_(f"club_recevant.eq.{clubId},club_visiteur.eq.{clubId}")
+        # Historique = matchs clôturés, du plus récent au plus ancien
+        .eq("fini", True)
+        .order("date_match", desc=True)
+        .order("heure_match", desc=True)
+        .execute()
+        .data
+    )
+    # Ajoute les noms, couleurs et logos des deux clubs
+    return ajouterClubs(matchs)
+
+
